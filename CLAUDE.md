@@ -4,8 +4,8 @@ CRM SaaS multi-empresa com pipeline Kanban de vendas, gestão de leads/negócios
 
 ## Stack
 
-- **Frontend**: Next.js 14 (App Router) + React 18 + TypeScript 5
-- **UI**: Tailwind CSS + shadcn/ui
+- **Frontend**: Next.js 16 (App Router) + React 19 + TypeScript 5
+- **UI**: Tailwind CSS 4 + shadcn/ui
 - **Backend/API**: Next.js API Routes / Server Actions
 - **Banco + Auth**: Supabase (PostgreSQL + Row Level Security + Auth)
 - **Pagamento**: Stripe (Checkout + webhooks + Customer Portal)

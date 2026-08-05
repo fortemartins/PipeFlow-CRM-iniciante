@@ -9,6 +9,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M0 — Setup do Projeto
+
 **Branch:** `setup/project-init`
 
 **Objetivo:** preparar a base técnica do repositório para receber as próximas features.
@@ -26,6 +27,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M1 — Design System / UI Kit
+
 **Branch:** `feature/ui-kit`
 
 **Objetivo:** estabelecer os blocos visuais reutilizáveis antes de montar as telas.
@@ -40,6 +42,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M2 — Landing Page
+
 **Branch:** `feature/landing-page`
 
 **Objetivo:** página pública de apresentação do produto.
@@ -56,6 +59,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M3 — Telas de Autenticação (UI)
+
 **Branch:** `feature/auth-ui`
 
 **Objetivo:** interfaces de login e cadastro, sem integração real ainda.
@@ -70,6 +74,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M4 — Shell do Dashboard e Navegação
+
 **Branch:** `feature/dashboard-shell`
 
 **Objetivo:** esqueleto da área logada, comum a todas as telas internas.
@@ -84,6 +89,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M5 — UI de Leads e Contatos
+
 **Branch:** `feature/leads-ui`
 
 **Objetivo:** telas de gestão de leads com dados mockados.
@@ -98,6 +104,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M6 — UI do Pipeline Kanban
+
 **Branch:** `feature/kanban-ui`
 
 **Objetivo:** board visual do funil de vendas, interativo, ainda sem persistência.
@@ -112,6 +119,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M7 — UI de Registro de Atividades
+
 **Branch:** `feature/activities-ui`
 
 **Objetivo:** componentes de timeline e registro de interações.
@@ -125,6 +133,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M8 — UI do Dashboard de Métricas
+
 **Branch:** `feature/metrics-ui`
 
 **Objetivo:** visão consolidada de vendas, com dados mockados.
@@ -138,6 +147,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M9 — Setup do Supabase
+
 **Branch:** `backend/supabase-setup`
 
 **Objetivo:** preparar a infraestrutura de dados real.
@@ -152,6 +162,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M10 — Autenticação Real
+
 **Branch:** `backend/auth`
 
 **Objetivo:** conectar as telas de login/cadastro ao Supabase Auth.
@@ -166,6 +177,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M11 — Multi-empresa (Workspaces)
+
 **Branch:** `backend/workspaces`
 
 **Objetivo:** habilitar múltiplos workspaces e colaboração.
@@ -180,6 +192,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M12 — Backend de Leads e Contatos
+
 **Branch:** `backend/leads`
 
 **Objetivo:** persistir e consultar leads reais.
@@ -193,6 +206,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M13 — Backend do Pipeline Kanban
+
 **Branch:** `backend/kanban`
 
 **Objetivo:** persistir negócios e mudanças de etapa.
@@ -206,6 +220,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M14 — Backend de Atividades
+
 **Branch:** `backend/activities`
 
 **Objetivo:** persistir o histórico de interações do lead.
@@ -218,6 +233,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M15 — Backend do Dashboard de Métricas
+
 **Branch:** `backend/metrics`
 
 **Objetivo:** substituir dados mockados por métricas reais.
@@ -231,6 +247,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M16 — Monetização com Stripe
+
 **Branch:** `backend/stripe`
 
 **Objetivo:** habilitar o plano Pro e cobrança recorrente.
@@ -245,6 +262,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M17 — Onboarding do Usuário
+
 **Branch:** `feature/onboarding`
 
 **Objetivo:** fluxo guiado para o primeiro uso.
@@ -257,6 +275,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 ---
 
 ## M18 — Deploy e Produção
+
 **Branch:** `chore/deploy-production`
 
 **Objetivo:** publicar o produto em ambiente de produção.

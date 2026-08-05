@@ -35,6 +35,7 @@ Construir o **PipeFlow CRM** — uma plataforma SaaS de gestão de clientes e ve
 - Onboarding do Usuário
 
 ### Gestão de Leads e Contatos
+
 - Cadastro completo: nome, e-mail, telefone, empresa, cargo, status
 - Listagem com busca e filtros (por status, responsável, data)
 - Página de detalhe com perfil completo e timeline de atividades
@@ -42,6 +43,7 @@ Construir o **PipeFlow CRM** — uma plataforma SaaS de gestão de clientes e ve
 ### Pipeline Kanban de Vendas
 
 **Colunas por etapa:**
+
 - Novo Lead
 - Contato Realizado
 - Proposta Enviada
@@ -50,6 +52,7 @@ Construir o **PipeFlow CRM** — uma plataforma SaaS de gestão de clientes e ve
 - Fechado Perdido
 
 **Cards de negócios com:**
+
 - Título
 - Valor estimado (R$)
 - Lead vinculado
@@ -61,12 +64,14 @@ Drag-and-drop entre etapas com persistência no banco.
 ### Registro de Atividades
 
 **Tipos:**
+
 - Ligação
 - E-mail
 - Reunião
 - Nota
 
 **Campos:**
+
 - Autor
 - Descrição
 - Data
@@ -76,6 +81,7 @@ Timeline cronológica vinculada ao lead.
 ### Dashboard de Métricas
 
 **Cards:**
+
 - Total de leads
 - Negócios abertos
 - Valor total do pipeline
@@ -85,10 +91,12 @@ Timeline cronológica vinculada ao lead.
 - Negócios do usuário logado com prazo próximo
 
 ### Multi-empresa e Colaboração
+
 - Criar workspaces (cada empresa/time = 1 workspace)
 - Convite de colaboradores por e-mail (com Resend)
 
 **Papéis:**
+
 - Admin (acesso total)
 - Membro (leads e negócios)
 
@@ -96,6 +104,7 @@ Timeline cronológica vinculada ao lead.
 - Isolamento de dados via Row Level Security (RLS) no Supabase
 
 ### Monetização (Stripe)
+
 - Plano Free: até 2 colaboradores e 50 leads
 - Plano Pro: colaboradores e leads ilimitados (R$49/mês)
 - Checkout integrado via Stripe Checkout
@@ -103,9 +112,11 @@ Timeline cronológica vinculada ao lead.
 - Customer Portal do Stripe para gerenciamento de assinatura
 
 ### Landing Page
+
 - Página pública de apresentação do PipeFlow CRM
 
 **Seções:**
+
 - Hero
 - Funcionalidades
 - Planos e preços
@@ -141,6 +152,7 @@ Profissional independente que atende vários clientes. Utiliza workspaces separa
 Referências: HubSpot CRM, Pipedrive e DataCrazy.
 
 **HubSpot CRM**
+
 - CRM gratuito mais popular do mercado
 - Pipeline visual, gestão de contatos e automações de marketing
 - Pontos fortes: ecossistema completo, integrações abundantes
@@ -148,6 +160,7 @@ Referências: HubSpot CRM, Pipedrive e DataCrazy.
 - Insight: simplificar a experiência focando apenas em vendas
 
 **Pipedrive**
+
 - CRM focado em vendas com pipeline visual excelente
 - Pontos fortes: UX intuitiva e pipeline Kanban referência de mercado
 - Pontos fracos: ausência de plano gratuito e recursos avançados caros
