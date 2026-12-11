@@ -1,4 +1,4 @@
-# PRD — PipeFlow CRM (CRMiniciante)
+# PRD — Arquitetura de Projeto: CRM Iniciante
 
 ## 1. Contexto e Problema
 
@@ -10,10 +10,10 @@ Soluções como HubSpot e Pipedrive existem, mas são caras ou complexas demais 
 
 ## 2. Solução Proposta
 
-Construir o **PipeFlow CRM** — uma plataforma SaaS de gestão de clientes e vendas, multi-empresa, com pipeline visual Kanban, gestão completa de leads e negócios, registro de interações e integração de pagamento para monetização.
+Construir o **CRM Iniciante**: uma plataforma SaaS de gestão de clientes e vendas, multi-empresa, com pipeline visual Kanban, gestão completa de leads e negócios, registro de interações e integração de pagamento para monetização.
 
 - CRM completo com cadastro de leads/contatos (nome, e-mail, telefone, empresa, cargo)
-- Pipeline Kanban de vendas com drag-and-drop entre etapas
+- Pipeline Kanban de vendas com arrastar e soltar (drag-and-drop) entre etapas
 - Página de detalhe do lead com histórico completo de atividades
 - Sistema multi-empresa com convite de colaboradores por e-mail
 - Dashboard com métricas de vendas e gráfico de funil
@@ -22,17 +22,16 @@ Construir o **PipeFlow CRM** — uma plataforma SaaS de gestão de clientes e ve
 
 ## 3. Requisitos Funcionais
 
-- Login e Autenticação
+- Login e autenticação
 - Kanban
-- Dashboards
-- Multi usuário
-- Multi empresa
-- Permissões por usuário
+- Multiusuário
+- Multiempresa
 - Parte premium (paga)
+- Permissões por usuário
 - Integrações (API)
-- Busca e Filtros
-- Landing Page
-- Onboarding do Usuário
+- Busca e filtros
+- Dashboards (painéis de métricas)
+- Onboarding do usuário
 
 ### Gestão de Leads e Contatos
 
@@ -59,7 +58,7 @@ Construir o **PipeFlow CRM** — uma plataforma SaaS de gestão de clientes e ve
 - Responsável
 - Prazo
 
-Drag-and-drop entre etapas com persistência no banco.
+Arrastar e soltar entre etapas, com persistência no banco.
 
 ### Registro de Atividades
 
@@ -87,20 +86,21 @@ Timeline cronológica vinculada ao lead.
 - Valor total do pipeline
 - Taxa de conversão
 
-- Gráfico de funil de vendas (Recharts)
-- Negócios do usuário logado com prazo próximo
+**Gráfico de funil de vendas (Recharts)**
 
-### Multi-empresa e Colaboração
+**Negócios do usuário logado com prazo próximo**
+
+### Multiempresa e Colaboração
 
 - Criar workspaces (cada empresa/time = 1 workspace)
-- Convite de colaboradores por e-mail (com Resend)
+- Convidar colaboradores por e-mail (via Resend)
 
 **Papéis:**
 
 - Admin (acesso total)
 - Membro (leads e negócios)
 
-- Alternar entre workspaces via dropdown na sidebar
+- Alternar entre workspaces pelo menu suspenso (dropdown) na barra lateral
 - Isolamento de dados via Row Level Security (RLS) no Supabase
 
 ### Monetização (Stripe)
@@ -108,12 +108,21 @@ Timeline cronológica vinculada ao lead.
 - Plano Free: até 2 colaboradores e 50 leads
 - Plano Pro: colaboradores e leads ilimitados (R$49/mês)
 - Checkout integrado via Stripe Checkout
-- Webhook para ativar/desativar plano automaticamente
+- Webhook para ativar/desativar o plano automaticamente
 - Customer Portal do Stripe para gerenciamento de assinatura
+
+### Onboarding do Usuário
+
+Versão simples, focada em levar o usuário do cadastro ao primeiro uso real:
+
+- **Boas-vindas e criação do workspace:** logo após o cadastro, o usuário informa o nome da empresa e o primeiro workspace é criado
+- **Estados vazios que orientam:** telas sem dados (leads, Kanban, dashboard) mostram uma mensagem e um botão de ação, como "Você ainda não tem leads. Cadastre o primeiro"
+
+Fora do escopo por enquanto: tour guiado e checklist de primeiros passos.
 
 ### Landing Page
 
-- Página pública de apresentação do PipeFlow CRM
+Página pública de apresentação do CRM Iniciante.
 
 **Seções:**
 
@@ -122,44 +131,48 @@ Timeline cronológica vinculada ao lead.
 - Planos e preços
 - CTA
 
-## 4. Personas
+## 4. Personas de Usuário
 
-**Dono do Negócio / Empreendedor (Admin)**
+### Dono do Negócio / Empreendedor (Admin)
+
 Pequeno empresário que precisa organizar seu processo de vendas. Cria o workspace, convida o time, gerencia planos e possui acesso completo às funcionalidades.
 
-**Vendedor / Colaborador (Membro)**
+### Vendedor / Colaborador (Membro)
+
 Profissional de vendas que utiliza o CRM no dia a dia. Cadastra leads, move negócios no pipeline e registra atividades. Pode participar de múltiplos workspaces.
 
-**Freelancer / Consultor (Admin Solo)**
+### Freelancer / Consultor (Admin Solo)
+
 Profissional independente que atende vários clientes. Utiliza workspaces separados para cada cliente/projeto. Começa no plano Free e faz upgrade conforme cresce.
 
 ## 5. Stack Técnica
 
-- Frontend: Next.js 14 (App Router) + React 18 + Tailwind CSS + shadcn/ui
-- Backend/API: Next.js API Routes (Server Components)
-- Banco de Dados + Auth: Supabase (PostgreSQL + RLS + Auth)
-- Pagamento: Stripe (checkout + webhooks)
-- E-mail transacional: Resend
-- Drag-and-drop: @dnd-kit
-- Gráficos: Recharts
-- Versionamento: Git + GitHub
-- Deploy: Vercel + Supabase
-- IDE: Cursor com Claude Code no terminal
-- Linguagem: TypeScript 5
+- **Frontend:** Next.js 16 (App Router) + React 19 + Tailwind CSS 4 + shadcn/ui
+- **Backend/API:** Next.js API Routes e Server Components / Server Actions
+- **Banco de dados + Auth:** Supabase (PostgreSQL + RLS + Auth)
+- **Pagamento:** Stripe (Checkout + webhooks + Customer Portal)
+- **E-mail transacional:** Resend
+- **Drag-and-drop:** @dnd-kit
+- **Gráficos:** Recharts
+- **Versionamento:** Git + GitHub
+- **Deploy:** Vercel (app) + Supabase (banco)
+- **IDE:** Cursor com Claude Code no terminal
+- **Linguagem:** TypeScript 5
+- **Runtime:** Node.js
 
-## 6. Identidade Visual
+## 6. Identidade Visual (Design Language)
 
-Referências: HubSpot CRM, Pipedrive e DataCrazy.
+Referências: **HubSpot CRM, Pipedrive e DataCrazy.**
 
-**HubSpot CRM**
+### HubSpot CRM
 
 - CRM gratuito mais popular do mercado
 - Pipeline visual, gestão de contatos e automações de marketing
 - Pontos fortes: ecossistema completo, integrações abundantes
 - Pontos fracos: complexo para PMEs e planos caros
-- Insight: simplificar a experiência focando apenas em vendas
+- Insight: simplificar a experiência, focando apenas em vendas
 
-**Pipedrive**
+### Pipedrive
 
 - CRM focado em vendas com pipeline visual excelente
 - Pontos fortes: UX intuitiva e pipeline Kanban referência de mercado
@@ -168,7 +181,7 @@ Referências: HubSpot CRM, Pipedrive e DataCrazy.
 
 ## 7. Processo
 
-- Quebrar a construção do app em milestones lógicos (etapas)
+- Dividir o desenvolvimento do app em milestones (etapas) lógicos
 - Cada milestone deve ser um incremento entregável
-- Priorizar funcionalidade core primeiro, depois iterar
-- Testar cada milestone antes de avançar para o próximo
+- Priorizar a funcionalidade principal primeiro e depois iterar
+- Testar cada etapa antes de passar para a próxima

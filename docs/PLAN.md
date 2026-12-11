@@ -1,4 +1,4 @@
-# Plano de Execução — PipeFlow CRM
+# Plano de Execução — CRM Iniciante
 
 Baseado em [PRD.md](PRD.md) e nas convenções de [CLAUDE.md](../CLAUDE.md).
 
@@ -54,7 +54,7 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 - [ ] Footer
 - [ ] Responsividade mobile/desktop
 
-**Commit final:** `feat: landing page pública do PipeFlow CRM`
+**Commit final:** `feat: landing page pública do CRM Iniciante`
 
 ---
 
@@ -265,10 +265,10 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 
 **Branch:** `feature/onboarding`
 
-**Objetivo:** fluxo guiado para o primeiro uso.
+**Objetivo:** levar o usuário do cadastro ao primeiro uso (versão simples).
 
-- [ ] Fluxo pós-cadastro: criação do primeiro workspace
-- [ ] Tour/checklist inicial (ex.: criar primeiro lead, primeiro negócio)
+- [ ] Fluxo pós-cadastro: boas-vindas e criação do primeiro workspace
+- [ ] Estados vazios com mensagem e botão de ação (leads, Kanban, dashboard)
 
 **Commit final:** `feat: onboarding do usuário no primeiro acesso`
 

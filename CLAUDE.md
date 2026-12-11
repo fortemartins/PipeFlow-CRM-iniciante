@@ -1,6 +1,6 @@
-# PipeFlow CRM (CRMiniciante)
+# CRM Iniciante (CRMiniciante)
 
-CRM SaaS multi-empresa com pipeline Kanban de vendas, gestão de leads/negócios, registro de atividades e monetização via assinatura. Projeto guiado pelo curso NoCode Starup. PRD completo em [docs/PRD.md](docs/PRD.md).
+CRM SaaS multi-empresa com pipeline Kanban de vendas, gestão de leads/negócios, registro de atividades e monetização via assinatura. Público: PMEs, freelancers e times de vendas que acham HubSpot/Pipedrive caros ou complexos demais. Projeto guiado pelo curso NoCode Starup. PRD completo em [docs/PRD.md](docs/PRD.md); plano de milestones em [docs/PLAN.md](docs/PLAN.md).
 
 ## Stack
 
@@ -40,13 +40,16 @@ CRM SaaS multi-empresa com pipeline Kanban de vendas, gestão de leads/negócios
 - **TypeScript estrito** em todo o projeto.
 - **Server Components por padrão**; usar Client Components (`"use client"`) apenas onde há interatividade real (drag-and-drop do Kanban, formulários, dropdowns).
 - **Multi-tenant via `workspace_id`**: toda tabela de dados (leads, negócios, atividades) carrega `workspace_id`; toda query deve respeitar o isolamento — reforçado via RLS no Supabase, nunca confiar apenas em filtro client-side.
-- **Papéis**: `admin` (acesso total ao workspace) e `membro` (leads e negócios). Checagem de permissão sempre no servidor.
+- **Papéis**: `admin` (acesso total ao workspace) e `membro` (leads e negócios). Checagem de permissão sempre no servidor. Um usuário pode participar de vários workspaces e alterna entre eles pelo dropdown da sidebar.
 - **Planos**: Free (até 2 colaboradores / 50 leads) e Pro (ilimitado, R$49/mês) — limites de plano validados no backend antes de criar recursos, não só na UI.
 - Nomear rotas e componentes em português quando refletirem domínio de negócio do produto (ex.: `leads`, `negocios`), em inglês quando forem infraestrutura técnica (ex.: `lib/supabase/client.ts`).
 
 ## Identidade visual
 
-Referência: HubSpot CRM e Pipedrive — interface limpa, focada em vendas, sem a complexidade de ferramentas de automação de marketing.
+Referências: HubSpot CRM, Pipedrive e DataCrazy — interface limpa, focada em vendas, sem a complexidade de ferramentas de automação de marketing.
+
+- Do HubSpot: simplificar a experiência, focando apenas em vendas.
+- Do Pipedrive: pipeline Kanban intuitivo como referência e modelo freemium acessível.
 
 - Pipeline Kanban é o elemento visual central do produto; deve ser o mais polido e responsivo.
 - Componentes de base via shadcn/ui, customizados com tokens de tema Tailwind (cores, espaçamento, tipografia a definir na primeira etapa de UI).
