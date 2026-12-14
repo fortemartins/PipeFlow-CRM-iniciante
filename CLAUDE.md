@@ -33,6 +33,7 @@ CRM SaaS multi-empresa com pipeline Kanban de vendas, gestão de leads/negócios
   /email              # templates e envio via Resend
 /docs
   PRD.md
+  PLAN.md
 ```
 
 ## Convenções
@@ -57,4 +58,6 @@ Referências: HubSpot CRM, Pipedrive e DataCrazy — interface limpa, focada em 
 
 ## Processo
 
-O app é construído em milestones incrementais — cada um é um entregável testável antes de avançar para o próximo (autenticação → leads → kanban → atividades → dashboard → multi-empresa → monetização → landing page).
+O app é construído em milestones incrementais, detalhados em [docs/PLAN.md](docs/PLAN.md). Cada um tem branch própria e é um entregável testável, integrado na `master` via Pull Request antes de avançar para o próximo.
+
+Ordem: setup → **interface completa com dados mock** (UI kit, landing, auth, shell, onboarding, leads, kanban, atividades, dashboard, configurações) → **backend camada por camada** (Supabase, auth, workspaces, leads, kanban, atividades, métricas, Stripe) → deploy.

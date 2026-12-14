@@ -2,11 +2,23 @@
 
 Baseado em [PRD.md](PRD.md) e nas convenções de [CLAUDE.md](../CLAUDE.md).
 
-Estratégia: construir a **interface completa primeiro** (com dados mockados), validando fluxo e UX de cada tela, e só depois conectar o **backend** (Supabase, Stripe, Resend) camada por camada. Isso permite testar a experiência visual cedo e isolar a complexidade de dados/permissões em milestones dedicados.
+## Estratégia
 
-Cada milestone é uma branch própria, entregável e testável isoladamente antes do merge.
+1. **Interface primeiro, com dados mock:** todas as telas são construídas e validadas visualmente com dados de exemplo, sem banco.
+2. **Backend depois, camada por camada:** Supabase, autenticação, workspaces, leads, Kanban, atividades, métricas e Stripe substituem os dados mock, um de cada vez.
+3. **Deploy no fim:** publicação em produção na Vercel, com teste completo do fluxo.
+
+Assim a experiência do produto pode ser testada cedo, e a complexidade de dados, permissões e pagamento fica isolada em etapas próprias.
+
+## Fluxo de trabalho
+
+- Cada milestone tem sua própria branch, criada a partir da `master` atualizada.
+- Ao concluir, o milestone é testado, revisado e integrado na `master` via Pull Request antes de começar o próximo.
+- Cada milestone termina com o commit final indicado.
 
 ---
+
+# Fase 0 — Setup
 
 ## M0 — Setup do Projeto
 
@@ -14,17 +26,21 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 
 **Objetivo:** preparar a base técnica do repositório para receber as próximas features.
 
-- [ ] Criar projeto Next.js 14 (App Router) com TypeScript
-- [ ] Configurar Tailwind CSS
-- [ ] Instalar e configurar shadcn/ui
-- [ ] Configurar ESLint/Prettier
-- [ ] Criar estrutura de pastas (`/app`, `/components`, `/lib`, `/docs`) conforme CLAUDE.md
-- [ ] Configurar `.env.example` com variáveis previstas (Supabase, Stripe, Resend)
-- [ ] Subir repositório no GitHub
+- [x] Criar projeto Next.js 16 (App Router) + React 19 com TypeScript
+- [x] Configurar Tailwind CSS 4
+- [x] Instalar e configurar shadcn/ui
+- [x] Configurar ESLint e Prettier
+- [x] Criar estrutura de pastas (`/app`, `/components`, `/lib`, `/docs`) conforme CLAUDE.md
+- [x] Criar `.env.example` com as variáveis previstas (Supabase, Stripe, Resend)
+- [x] Subir repositório no GitHub
+- [x] Documentar o produto: PRD, CLAUDE.md e este plano
+- [ ] Abrir Pull Request e integrar na `master`
 
 **Commit final:** `chore: setup inicial do projeto (next.js, typescript, tailwind, shadcn/ui)`
 
 ---
+
+# Fase 1 — Interface (dados mock)
 
 ## M1 — Design System / UI Kit
 
@@ -32,10 +48,10 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 
 **Objetivo:** estabelecer os blocos visuais reutilizáveis antes de montar as telas.
 
-- [ ] Definir tokens de tema Tailwind (cores, tipografia, espaçamento) inspirados em HubSpot/Pipedrive
-- [ ] Instalar componentes shadcn/ui necessários (button, input, card, dialog, dropdown-menu, table, badge, avatar, select, tabs)
-- [ ] Criar componentes compartilhados: `Sidebar`, `Topbar`, `PageHeader`
-- [ ] Criar página de showcase/estilo (opcional, para validar tokens)
+- [ ] Definir tokens de tema Tailwind (cores, tipografia, espaçamento) inspirados em HubSpot, Pipedrive e DataCrazy
+- [ ] Instalar componentes shadcn/ui necessários (button, input, card, dialog, dropdown-menu, table, badge, avatar, select, tabs, sheet, toast)
+- [ ] Criar componente `EmptyState` reutilizável (ícone, mensagem e botão de ação)
+- [ ] Criar página de showcase para validar tokens e componentes (opcional)
 
 **Commit final:** `feat: design system e componentes base de UI`
 
@@ -45,14 +61,14 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 
 **Branch:** `feature/landing-page`
 
-**Objetivo:** página pública de apresentação do produto.
+**Objetivo:** página pública de apresentação do CRM Iniciante.
 
 - [ ] Seção Hero
 - [ ] Seção Funcionalidades
-- [ ] Seção Planos e Preços (Free vs Pro)
+- [ ] Seção Planos e preços (Free vs Pro)
 - [ ] Seção CTA
 - [ ] Footer
-- [ ] Responsividade mobile/desktop
+- [ ] Responsividade mobile e desktop
 
 **Commit final:** `feat: landing page pública do CRM Iniciante`
 
@@ -62,228 +78,263 @@ Cada milestone é uma branch própria, entregável e testável isoladamente ante
 
 **Branch:** `feature/auth-ui`
 
-**Objetivo:** interfaces de login e cadastro, sem integração real ainda.
+**Objetivo:** interfaces de acesso ao produto, ainda sem integração real.
 
 - [ ] Layout do route group `(auth)`
 - [ ] Página de login
 - [ ] Página de cadastro
-- [ ] Estados de erro/carregamento (visuais, com mock)
+- [ ] Página de aceitar convite para um workspace
+- [ ] Estados de erro e carregamento (visuais, com mock)
 
-**Commit final:** `feat: telas de login e cadastro (UI)`
+**Commit final:** `feat: telas de login, cadastro e convite (UI)`
 
 ---
 
-## M4 — Shell do Dashboard e Navegação
+## M4 — Shell da Área Logada
 
 **Branch:** `feature/dashboard-shell`
 
-**Objetivo:** esqueleto da área logada, comum a todas as telas internas.
+**Objetivo:** esqueleto comum a todas as telas internas e base de dados mock.
 
 - [ ] Layout do route group `(dashboard)`
-- [ ] Sidebar com navegação (Leads, Kanban, Dashboard, Configurações)
-- [ ] Dropdown de troca de workspace (mock)
-- [ ] Avatar/menu do usuário logado (mock)
+- [ ] Sidebar com navegação (Dashboard, Leads, Kanban, Configurações)
+- [ ] Dropdown de troca de workspace na sidebar (mock)
+- [ ] Avatar e menu do usuário logado (mock)
+- [ ] Tipos de domínio (lead, negócio, atividade, workspace, membro) e dados mock centralizados em um só lugar, para facilitar a troca pelo backend
 
-**Commit final:** `feat: shell do dashboard com sidebar e navegação`
+**Commit final:** `feat: shell da área logada com sidebar e dados mock`
 
 ---
 
-## M5 — UI de Leads e Contatos
+## M5 — Onboarding do Usuário (UI)
+
+**Branch:** `feature/onboarding-ui`
+
+**Objetivo:** primeira experiência após o cadastro, na versão simples definida no PRD.
+
+- [ ] Tela de boas-vindas com criação do primeiro workspace (nome da empresa)
+- [ ] Estados vazios com mensagem e botão de ação (leads, Kanban, dashboard)
+
+**Commit final:** `feat: onboarding com criação de workspace e estados vazios (UI)`
+
+---
+
+## M6 — Leads e Contatos (UI)
 
 **Branch:** `feature/leads-ui`
 
-**Objetivo:** telas de gestão de leads com dados mockados.
+**Objetivo:** telas de gestão de leads com dados mock.
 
 - [ ] Listagem de leads com busca e filtros (status, responsável, data)
-- [ ] Formulário de cadastro/edição de lead
-- [ ] Página de detalhe do lead (perfil completo)
-- [ ] Timeline de atividades (mock) na página de detalhe
+- [ ] Formulário de cadastro e edição (nome, e-mail, telefone, empresa, cargo, status)
+- [ ] Página de detalhe do lead com perfil completo
+- [ ] Área reservada para a timeline de atividades
 
 **Commit final:** `feat: telas de listagem, cadastro e detalhe de leads (UI)`
 
 ---
 
-## M6 — UI do Pipeline Kanban
+## M7 — Pipeline Kanban (UI)
 
 **Branch:** `feature/kanban-ui`
 
 **Objetivo:** board visual do funil de vendas, interativo, ainda sem persistência.
 
-- [ ] Colunas do pipeline (Novo Lead → Fechado Ganho/Perdido)
-- [ ] Cards de negócio (título, valor, lead, responsável, prazo)
-- [ ] Drag-and-drop entre colunas com @dnd-kit (estado local)
-- [ ] Modal de criação/edição de negócio (mock)
+- [ ] Colunas por etapa: Novo Lead, Contato Realizado, Proposta Enviada, Negociação, Fechado Ganho, Fechado Perdido
+- [ ] Cards de negócio (título, valor estimado, lead vinculado, responsável, prazo)
+- [ ] Arrastar e soltar entre colunas com @dnd-kit (estado local)
+- [ ] Modal de criação e edição de negócio
+- [ ] Responsividade do board (rolagem horizontal no mobile)
 
 **Commit final:** `feat: pipeline kanban com drag-and-drop (UI)`
 
 ---
 
-## M7 — UI de Registro de Atividades
+## M8 — Registro de Atividades (UI)
 
 **Branch:** `feature/activities-ui`
 
-**Objetivo:** componentes de timeline e registro de interações.
+**Objetivo:** timeline e registro de interações com o lead.
 
 - [ ] Componente de timeline cronológica
-- [ ] Modal/form de nova atividade (ligação, e-mail, reunião, nota)
-- [ ] Integração visual na página de detalhe do lead
+- [ ] Formulário de nova atividade (ligação, e-mail, reunião, nota) com autor, descrição e data
+- [ ] Timeline integrada na página de detalhe do lead
 
 **Commit final:** `feat: registro e timeline de atividades (UI)`
 
 ---
 
-## M8 — UI do Dashboard de Métricas
+## M9 — Dashboard de Métricas (UI)
 
 **Branch:** `feature/metrics-ui`
 
-**Objetivo:** visão consolidada de vendas, com dados mockados.
+**Objetivo:** visão consolidada de vendas com dados mock.
 
-- [ ] Cards de métricas (total de leads, negócios abertos, valor do pipeline, taxa de conversão)
+- [ ] Cards: total de leads, negócios abertos, valor total do pipeline, taxa de conversão
 - [ ] Gráfico de funil de vendas com Recharts
-- [ ] Lista de negócios do usuário com prazo próximo
+- [ ] Lista de negócios do usuário logado com prazo próximo
 
 **Commit final:** `feat: dashboard de métricas e gráfico de funil (UI)`
 
 ---
 
-## M9 — Setup do Supabase
+## M10 — Configurações do Workspace (UI)
+
+**Branch:** `feature/settings-ui`
+
+**Objetivo:** telas de gestão do time e do plano.
+
+- [ ] Lista de membros com papel (Admin / Membro)
+- [ ] Convidar colaborador por e-mail e reenviar convite pendente
+- [ ] Página de plano: Free vs Pro, uso atual dos limites (colaboradores e leads) e botão de upgrade
+- [ ] Botão de gerenciar assinatura (para o Customer Portal)
+- [ ] Opções restritas a Admin ocultas para Membro
+
+**Commit final:** `feat: configurações de membros, convites e plano (UI)`
+
+---
+
+# Fase 2 — Backend
+
+## M11 — Setup do Supabase
 
 **Branch:** `backend/supabase-setup`
 
 **Objetivo:** preparar a infraestrutura de dados real.
 
-- [ ] Criar projeto no Supabase
-- [ ] Configurar clients (server/browser) em `lib/supabase`
-- [ ] Modelar schema inicial: `workspaces`, `profiles`, `members`, `leads`, `deals`, `activities`
-- [ ] Ativar RLS nas tabelas com policies básicas por `workspace_id`
+- [ ] Conectar o projeto já criado no Supabase e preencher o `.env.local`
+- [ ] Configurar clients (server e browser) em `lib/supabase`
+- [ ] Modelar schema: `workspaces`, `profiles`, `members`, `invites`, `leads`, `deals`, `activities` e plano/assinatura do workspace
+- [ ] Ativar RLS em todas as tabelas com policies por `workspace_id`
 
 **Commit final:** `feat: setup do supabase e schema inicial do banco`
 
 ---
 
-## M10 — Autenticação Real
+## M12 — Autenticação Real
 
 **Branch:** `backend/auth`
 
-**Objetivo:** conectar as telas de login/cadastro ao Supabase Auth.
+**Objetivo:** conectar as telas de login e cadastro ao Supabase Auth.
 
-- [ ] Integrar Supabase Auth nas telas de login e cadastro
-- [ ] Middleware de proteção de rotas do `(dashboard)`
+- [ ] Login e cadastro com Supabase Auth
+- [ ] Proteção das rotas do `(dashboard)`
 - [ ] Sessão persistente e logout
-- [ ] Redirecionamento pós-login/pós-logout
+- [ ] Redirecionamentos pós-login (onboarding no primeiro acesso) e pós-logout
 
 **Commit final:** `feat: autenticação real com supabase auth`
 
 ---
 
-## M11 — Multi-empresa (Workspaces)
+## M13 — Workspaces, Onboarding e Convites
 
 **Branch:** `backend/workspaces`
 
-**Objetivo:** habilitar múltiplos workspaces e colaboração.
+**Objetivo:** habilitar multiempresa e colaboração.
 
-- [ ] CRUD de workspace (criação no onboarding)
-- [ ] Convite de colaboradores por e-mail via Resend
-- [ ] Papéis Admin/Membro aplicados nas policies de RLS
-- [ ] Troca de workspace ativo funcional (dropdown da sidebar)
+- [ ] Criação do workspace no onboarding (usuário vira Admin)
+- [ ] Troca de workspace ativo pelo dropdown da sidebar
+- [ ] Convite de colaboradores por e-mail via Resend, com reenvio
+- [ ] Aceitar convite e entrar no workspace
+- [ ] Papéis Admin / Membro aplicados nas policies e checados no servidor
+- [ ] Limite do plano Free validado no backend (até 2 colaboradores)
 
-**Commit final:** `feat: multi-empresa com convites e papéis de acesso`
+**Commit final:** `feat: multiempresa com workspaces, convites e papéis`
 
 ---
 
-## M12 — Backend de Leads e Contatos
+## M14 — Leads e Contatos (Backend)
 
 **Branch:** `backend/leads`
 
 **Objetivo:** persistir e consultar leads reais.
 
 - [ ] CRUD de leads conectado ao Supabase
-- [ ] Busca e filtros server-side
-- [ ] Validação de limite do plano Free (50 leads)
+- [ ] Busca e filtros no servidor
+- [ ] Limite do plano Free validado no backend (até 50 leads)
 
 **Commit final:** `feat: persistência real de leads e contatos`
 
 ---
 
-## M13 — Backend do Pipeline Kanban
+## M15 — Pipeline Kanban (Backend)
 
 **Branch:** `backend/kanban`
 
 **Objetivo:** persistir negócios e mudanças de etapa.
 
-- [ ] CRUD de negócios (`deals`) vinculados a lead e responsável
-- [ ] Persistência da etapa ao mover card (drag-and-drop)
-- [ ] Sincronização otimista entre UI e banco
+- [ ] CRUD de negócios vinculados a lead e responsável
+- [ ] Persistência da etapa ao mover o card
+- [ ] Atualização otimista da interface, com reversão em caso de erro
 
 **Commit final:** `feat: persistência real do pipeline kanban`
 
 ---
 
-## M14 — Backend de Atividades
+## M16 — Atividades (Backend)
 
 **Branch:** `backend/activities`
 
 **Objetivo:** persistir o histórico de interações do lead.
 
-- [ ] CRUD de atividades vinculadas ao lead
-- [ ] Timeline consumindo dados reais, ordenada cronologicamente
+- [ ] CRUD de atividades vinculadas ao lead, com autor
+- [ ] Timeline com dados reais, em ordem cronológica
 
 **Commit final:** `feat: persistência real de atividades e timeline`
 
 ---
 
-## M15 — Backend do Dashboard de Métricas
+## M17 — Dashboard de Métricas (Backend)
 
 **Branch:** `backend/metrics`
 
-**Objetivo:** substituir dados mockados por métricas reais.
+**Objetivo:** substituir os dados mock por métricas reais.
 
-- [ ] Queries agregadas: total de leads, negócios abertos, valor do pipeline, taxa de conversão
-- [ ] Dados reais no gráfico de funil
-- [ ] Lista real de negócios com prazo próximo do usuário logado
+- [ ] Consultas agregadas: total de leads, negócios abertos, valor do pipeline, taxa de conversão
+- [ ] Gráfico de funil com dados reais
+- [ ] Negócios do usuário logado com prazo próximo
 
 **Commit final:** `feat: métricas e funil de vendas com dados reais`
 
 ---
 
-## M16 — Monetização com Stripe
+## M18 — Monetização com Stripe
 
 **Branch:** `backend/stripe`
 
-**Objetivo:** habilitar o plano Pro e cobrança recorrente.
+**Objetivo:** habilitar o plano Pro e a cobrança recorrente (modo teste).
 
-- [ ] Checkout Stripe para upgrade Free → Pro
-- [ ] Webhook para ativar/desativar plano automaticamente
-- [ ] Customer Portal para gerenciamento de assinatura
-- [ ] Enforcement de limites de plano (colaboradores/leads) no backend
+- [ ] Produto e preço do plano Pro (R$49/mês) no Stripe
+- [ ] Stripe Checkout para upgrade Free → Pro
+- [ ] Webhook para ativar e desativar o plano automaticamente
+- [ ] Customer Portal para gerenciamento da assinatura
+- [ ] Limites liberados no plano Pro e revalidados no backend
 
 **Commit final:** `feat: monetização com stripe checkout e webhooks`
 
 ---
 
-## M17 — Onboarding do Usuário
+# Fase 3 — Deploy
 
-**Branch:** `feature/onboarding`
-
-**Objetivo:** levar o usuário do cadastro ao primeiro uso (versão simples).
-
-- [ ] Fluxo pós-cadastro: boas-vindas e criação do primeiro workspace
-- [ ] Estados vazios com mensagem e botão de ação (leads, Kanban, dashboard)
-
-**Commit final:** `feat: onboarding do usuário no primeiro acesso`
-
----
-
-## M18 — Deploy e Produção
+## M19 — Deploy e Produção
 
 **Branch:** `chore/deploy-production`
 
-**Objetivo:** publicar o produto em ambiente de produção.
+**Objetivo:** publicar o produto em produção.
 
-- [ ] Configurar variáveis de ambiente na Vercel (Supabase, Stripe, Resend)
+- [ ] Criar projeto na Vercel conectado ao repositório do GitHub
+- [ ] Configurar variáveis de ambiente na Vercel (Supabase, Stripe, Resend, URL do app)
+- [ ] Configurar URLs de redirecionamento do Supabase Auth para o domínio de produção
 - [ ] Configurar webhook do Stripe apontando para produção
-- [ ] Deploy de produção na Vercel
-- [ ] Configurar domínio (se aplicável)
-- [ ] Teste end-to-end em produção (cadastro → workspace → lead → kanban → atividade → dashboard → upgrade Pro)
+- [ ] Verificar domínio de envio no Resend (o remetente de teste só envia para o e-mail do dono da conta)
+- [ ] Configurar domínio próprio (se aplicável)
+- [ ] Teste ponta a ponta em produção: cadastro → workspace → convite → lead → Kanban → atividade → dashboard → upgrade Pro
 
 **Commit final:** `chore: deploy de produção e configuração final`
+
+---
+
+# Pós-lançamento (a definir)
+
+- **Integrações (API):** escopo ainda não definido no PRD.
+- **Onboarding avançado:** tour guiado e checklist de primeiros passos.
