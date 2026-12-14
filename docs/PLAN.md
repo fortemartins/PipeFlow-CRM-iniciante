@@ -48,10 +48,10 @@ Assim a experiência do produto pode ser testada cedo, e a complexidade de dados
 
 **Objetivo:** estabelecer os blocos visuais reutilizáveis antes de montar as telas.
 
-- [ ] Definir tokens de tema Tailwind (cores, tipografia, espaçamento) inspirados em HubSpot, Pipedrive e DataCrazy
-- [ ] Instalar componentes shadcn/ui necessários (button, input, card, dialog, dropdown-menu, table, badge, avatar, select, tabs, sheet, toast)
-- [ ] Criar componente `EmptyState` reutilizável (ícone, mensagem e botão de ação)
-- [ ] Criar página de showcase para validar tokens e componentes (opcional)
+- [x] Definir tokens de tema Tailwind (cores, tipografia, espaçamento) inspirados em HubSpot, Pipedrive e DataCrazy
+- [x] Instalar componentes shadcn/ui necessários (button, input, card, dialog, dropdown-menu, table, badge, avatar, select, tabs, sheet, sonner para toasts, label)
+- [x] Criar componente `EmptyState` reutilizável (ícone, mensagem e botão de ação)
+- [x] Criar página de showcase em `/ui-kit` para validar tokens e componentes
 
 **Commit final:** `feat: design system e componentes base de UI`
 
