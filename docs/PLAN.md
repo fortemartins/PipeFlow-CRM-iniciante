@@ -34,7 +34,7 @@ Assim a experiência do produto pode ser testada cedo, e a complexidade de dados
 - [x] Criar `.env.example` com as variáveis previstas (Supabase, Stripe, Resend)
 - [x] Subir repositório no GitHub
 - [x] Documentar o produto: PRD, CLAUDE.md e este plano
-- [ ] Abrir Pull Request e integrar na `master`
+- [x] Abrir Pull Request e integrar na `master`
 
 **Commit final:** `chore: setup inicial do projeto (next.js, typescript, tailwind, shadcn/ui)`
 
