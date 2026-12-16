@@ -94,13 +94,18 @@ Assim a experiência do produto pode ser testada cedo, e a complexidade de dados
 
 **Branch:** `feature/dashboard-shell`
 
+**Ordem:** feito antes do M2 e do M3, para acompanhar a aula 2.1 (Design System e App Shell).
+
 **Objetivo:** esqueleto comum a todas as telas internas e base de dados mock.
 
-- [ ] Layout do route group `(dashboard)`
-- [ ] Sidebar com navegação (Dashboard, Leads, Kanban, Configurações)
-- [ ] Dropdown de troca de workspace na sidebar (mock)
-- [ ] Avatar e menu do usuário logado (mock)
-- [ ] Tipos de domínio (lead, negócio, atividade, workspace, membro) e dados mock centralizados em um só lugar, para facilitar a troca pelo backend
+- [x] Layout do route group `(dashboard)`
+- [x] Sidebar com navegação (Dashboard, Leads, Kanban, Configurações)
+- [x] Dropdown de troca de workspace na sidebar (mock)
+- [x] Avatar e menu do usuário logado (mock)
+- [x] Tipos de domínio (lead, negócio, atividade, workspace, membro) e dados mock centralizados em um só lugar, para facilitar a troca pelo backend
+- [x] Barra superior e menu hambúrguer no celular
+- [x] Dark mode como tema padrão
+- [x] Componente `PageHeader` (título, descrição e ações) para as próximas telas
 
 **Commit final:** `feat: shell da área logada com sidebar e dados mock`
 

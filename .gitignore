@@ -28,10 +28,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files
-.env
-.env.local
-.env.*.local
+# env files (só o .env.example vai para o repositório)
+.env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +38,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# segredos e configurações locais
+*.key
+.claude/settings.local.json

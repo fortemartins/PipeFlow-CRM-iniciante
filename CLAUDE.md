@@ -24,10 +24,13 @@ CRM SaaS multi-empresa com pipeline Kanban de vendas, gestão de leads/negócios
   /api                # rotas de API (ex.: webhook do Stripe)
 /components
   /ui                 # componentes shadcn/ui
+  /layout             # shell: sidebar, barra superior, cabeçalho de página
   /kanban             # board, colunas, cards de negócios
   /leads              # listagem, formulário, timeline de atividades
   /dashboard          # cards de métricas, gráfico de funil
 /lib
+  types.ts            # tipos de domínio
+  /mock               # dados fictícios (até o backend)
   /supabase           # clients (server/browser) e queries
   /stripe             # helpers de checkout/webhook
   /email              # templates e envio via Resend
@@ -39,6 +42,7 @@ CRM SaaS multi-empresa com pipeline Kanban de vendas, gestão de leads/negócios
 ## Convenções
 
 - **TypeScript estrito** em todo o projeto.
+- **Dark mode é o padrão** (classe `dark` no `<html>`); usar sempre os tokens de tema, nunca cores fixas.
 - **Server Components por padrão**; usar Client Components (`"use client"`) apenas onde há interatividade real (drag-and-drop do Kanban, formulários, dropdowns).
 - **Multi-tenant via `workspace_id`**: toda tabela de dados (leads, negócios, atividades) carrega `workspace_id`; toda query deve respeitar o isolamento — reforçado via RLS no Supabase, nunca confiar apenas em filtro client-side.
 - **Papéis**: `admin` (acesso total ao workspace) e `membro` (leads e negócios). Checagem de permissão sempre no servidor. Um usuário pode participar de vários workspaces e alterna entre eles pelo dropdown da sidebar.
