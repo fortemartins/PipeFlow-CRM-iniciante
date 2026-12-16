@@ -12,7 +12,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from "@/components/ui/sidebar";
 import type { User } from "@/lib/types";
 
 function getInitials(name: string) {
@@ -25,6 +30,8 @@ function getInitials(name: string) {
 }
 
 export function UserMenu({ user }: { user: User }) {
+  const { setOpenMobile } = useSidebar();
+
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -43,7 +50,10 @@ export function UserMenu({ user }: { user: User }) {
             <ChevronsUpDown className="ml-auto" aria-hidden="true" />
           </DropdownMenuTrigger>
           <DropdownMenuContent side="top" className="min-w-56">
-            <DropdownMenuItem render={<Link href="/settings" />}>
+            <DropdownMenuItem
+              render={<Link href="/settings" />}
+              onClick={() => setOpenMobile(false)}
+            >
               <Settings aria-hidden="true" />
               Configurações
             </DropdownMenuItem>

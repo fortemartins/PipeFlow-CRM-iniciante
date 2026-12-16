@@ -13,7 +13,7 @@ export function AppHeader() {
   return (
     <header className="bg-card flex h-14 shrink-0 items-center gap-3 border-b px-4">
       <SidebarTrigger />
-      <Separator orientation="vertical" className="h-5" />
+      <Separator orientation="vertical" className="h-5 data-vertical:self-center" />
       <span className="text-sm font-medium">{current?.label}</span>
     </header>
   );
