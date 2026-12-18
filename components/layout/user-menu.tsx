@@ -2,7 +2,7 @@
 
 import { ChevronsUpDown, LogOut, Settings } from "lucide-react";
 import Link from "next/link";
-import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -31,6 +31,7 @@ function getInitials(name: string) {
 
 export function UserMenu({ user }: { user: User }) {
   const { setOpenMobile } = useSidebar();
+  const router = useRouter();
 
   return (
     <SidebarMenu>
@@ -58,9 +59,8 @@ export function UserMenu({ user }: { user: User }) {
               Configurações
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem
-              onClick={() => toast.info("O login real chega no milestone de autenticação.")}
-            >
+            {/* Navegação fake: o logout real chega no milestone de autenticação. */}
+            <DropdownMenuItem onClick={() => router.push("/login")}>
               <LogOut aria-hidden="true" />
               Sair
             </DropdownMenuItem>
