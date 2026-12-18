@@ -80,11 +80,11 @@ Assim a experiência do produto pode ser testada cedo, e a complexidade de dados
 
 **Objetivo:** interfaces de acesso ao produto, ainda sem integração real.
 
-- [ ] Layout do route group `(auth)`
-- [ ] Página de login
-- [ ] Página de cadastro
-- [ ] Página de aceitar convite para um workspace
-- [ ] Estados de erro e carregamento (visuais, com mock)
+- [x] Layout do route group `(auth)`
+- [x] Página de login (`/login`)
+- [x] Página de cadastro (`/cadastro`)
+- [x] Página de aceitar convite para um workspace (`/convite/[token]`)
+- [x] Estados de erro e carregamento (visuais, com mock)
 
 **Commit final:** `feat: telas de login, cadastro e convite (UI)`
 

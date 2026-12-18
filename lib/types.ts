@@ -24,6 +24,20 @@ export type Member = {
   role: Role;
 };
 
+export type InviteStatus = "pendente" | "expirado";
+
+export type Invite = {
+  id: string;
+  /** Código que vai na URL do convite (/convite/[token]). */
+  token: string;
+  workspaceName: string;
+  invitedByName: string;
+  /** E-mail da pessoa convidada. */
+  email: string;
+  role: Role;
+  status: InviteStatus;
+};
+
 export type LeadStatus = "novo" | "em_contato" | "qualificado" | "perdido";
 
 export type Lead = {
