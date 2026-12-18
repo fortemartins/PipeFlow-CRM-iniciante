@@ -117,7 +117,7 @@ Assim a experiência do produto pode ser testada cedo, e a complexidade de dados
 
 **Objetivo:** primeira experiência após o cadastro, na versão simples definida no PRD.
 
-- [ ] Tela de boas-vindas com criação do primeiro workspace (nome da empresa)
+- [x] Tela de boas-vindas com criação do primeiro workspace (nome da empresa) (`/onboarding`)
 - [ ] Estados vazios com mensagem e botão de ação (leads, Kanban, dashboard)
 
 **Commit final:** `feat: onboarding com criação de workspace e estados vazios (UI)`
