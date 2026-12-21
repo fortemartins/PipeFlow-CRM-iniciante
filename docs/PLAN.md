@@ -130,10 +130,10 @@ Assim a experiência do produto pode ser testada cedo, e a complexidade de dados
 
 **Objetivo:** telas de gestão de leads com dados mock.
 
-- [ ] Listagem de leads com busca e filtros (status, responsável, data)
-- [ ] Formulário de cadastro e edição (nome, e-mail, telefone, empresa, cargo, status)
-- [ ] Página de detalhe do lead com perfil completo
-- [ ] Área reservada para a timeline de atividades
+- [x] Listagem de leads com busca e filtros (status, responsável, data) (`/leads`)
+- [x] Formulário de cadastro e edição (nome, e-mail, telefone, empresa, cargo, status), com exclusão
+- [x] Página de detalhe do lead com perfil completo (`/leads/[id]`)
+- [x] Área reservada para a timeline de atividades (já exibe atividades fictícias, só leitura)
 
 **Commit final:** `feat: telas de listagem, cadastro e detalhe de leads (UI)`
 

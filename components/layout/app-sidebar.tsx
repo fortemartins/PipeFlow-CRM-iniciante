@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 
 import { isActiveRoute, navigation } from "@/components/layout/navigation";
 import { UserMenu } from "@/components/layout/user-menu";
+import { useWorkspace } from "@/components/layout/workspace-provider";
 import { WorkspaceSwitcher } from "@/components/layout/workspace-switcher";
 import {
   Sidebar,
@@ -20,26 +20,20 @@ import {
   SidebarRail,
   useSidebar,
 } from "@/components/ui/sidebar";
-import type { User, Workspace } from "@/lib/types";
+import type { User } from "@/lib/types";
 
-type AppSidebarProps = {
-  user: User;
-  workspaces: Workspace[];
-};
-
-export function AppSidebar({ user, workspaces }: AppSidebarProps) {
+export function AppSidebar({ user }: { user: User }) {
   const pathname = usePathname();
   const { setOpenMobile } = useSidebar();
-  // Fica aqui (e não no seletor) porque o painel do celular é desmontado ao fechar.
-  const [workspaceId, setWorkspaceId] = useState(workspaces[0].id);
+  const { workspaces, activeWorkspaceId, setActiveWorkspaceId } = useWorkspace();
 
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
         <WorkspaceSwitcher
           workspaces={workspaces}
-          activeId={workspaceId}
-          onSelect={setWorkspaceId}
+          activeId={activeWorkspaceId}
+          onSelect={setActiveWorkspaceId}
         />
       </SidebarHeader>
       <SidebarContent>

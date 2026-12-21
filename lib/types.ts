@@ -38,7 +38,26 @@ export type Invite = {
   status: InviteStatus;
 };
 
-export type LeadStatus = "novo" | "em_contato" | "qualificado" | "perdido";
+export const LEAD_STATUSES = [
+  { id: "novo", label: "Novo", badgeClass: "border-info/30 bg-info/15 text-info" },
+  {
+    id: "em_contato",
+    label: "Em contato",
+    badgeClass: "border-warning/30 bg-warning/15 text-warning-foreground dark:text-warning",
+  },
+  {
+    id: "qualificado",
+    label: "Qualificado",
+    badgeClass: "border-success/30 bg-success/15 text-success",
+  },
+  {
+    id: "perdido",
+    label: "Perdido",
+    badgeClass: "border-destructive/30 bg-destructive/15 text-destructive",
+  },
+] as const;
+
+export type LeadStatus = (typeof LEAD_STATUSES)[number]["id"];
 
 export type Lead = {
   id: string;
@@ -78,7 +97,14 @@ export type Deal = {
   dueDate: string;
 };
 
-export type ActivityType = "ligacao" | "email" | "reuniao" | "nota";
+export const ACTIVITY_TYPES = [
+  { id: "ligacao", label: "Ligação" },
+  { id: "email", label: "E-mail" },
+  { id: "reuniao", label: "Reunião" },
+  { id: "nota", label: "Nota" },
+] as const;
+
+export type ActivityType = (typeof ACTIVITY_TYPES)[number]["id"];
 
 export type Activity = {
   id: string;

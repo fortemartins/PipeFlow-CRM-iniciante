@@ -4,10 +4,10 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
-import { FormField } from "@/components/auth/form-field";
+import { FormField } from "@/components/ui/form-field";
 import { LoadingButton } from "@/components/ui/loading-button";
 import { useForm } from "@/hooks/use-form";
-import { simulateRequest } from "@/lib/mock/auth";
+import { simulateRequest } from "@/lib/mock/request";
 import { validateWorkspaceName, WORKSPACE_NAME_MAX_LENGTH } from "@/lib/validations";
 
 export function WorkspaceForm() {
