@@ -19,3 +19,14 @@ export const members: Member[] = [
 ];
 
 export const currentUser: User = users[0];
+
+/** Pessoas que participam de um workspace (podem ser responsáveis por um lead). */
+export function getWorkspaceMembers(workspaceId: string) {
+  return members
+    .filter((member) => member.workspaceId === workspaceId)
+    .flatMap((member) => users.filter((user) => user.id === member.userId));
+}
+
+export function getUserName(userId: string) {
+  return users.find((user) => user.id === userId)?.name ?? "Sem responsável";
+}

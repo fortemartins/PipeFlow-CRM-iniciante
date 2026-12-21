@@ -5,7 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { LoadingButton } from "@/components/ui/loading-button";
-import { simulateRequest } from "@/lib/mock/auth";
+import { simulateRequest } from "@/lib/mock/request";
 
 export function InviteActions({ workspaceName }: { workspaceName: string }) {
   const router = useRouter();

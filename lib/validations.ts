@@ -39,3 +39,30 @@ export const validateWorkspaceName: Validator = (value) => {
     return `O nome deve ter no máximo ${WORKSPACE_NAME_MAX_LENGTH} caracteres.`;
   }
 };
+
+export const validateLeadName: Validator = (value) => {
+  const name = value.trim();
+  if (!name) return "Informe o nome do lead.";
+  if (name.length < 2) return "O nome deve ter pelo menos 2 caracteres.";
+};
+
+export const validateLeadEmail: Validator = (value) => {
+  if (!value.trim()) return "Informe o e-mail do lead.";
+  return validateEmail(value);
+};
+
+export const validateCompany: Validator = (value) => {
+  if (!value.trim()) return "Informe a empresa.";
+};
+
+/** Opcional; quando preenchido, precisa ter DDD (10 ou 11 dígitos). */
+export const validatePhone: Validator = (value) => {
+  if (!value.trim()) return;
+  const digits = value.replace(/\D/g, "");
+  if (digits.length < 10 || digits.length > 11) {
+    return "Digite o telefone com DDD, como (11) 90000-0000.";
+  }
+};
+
+/** Campo livre, sem exigências. */
+export const validateOptional: Validator = () => undefined;

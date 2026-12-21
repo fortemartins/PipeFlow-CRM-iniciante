@@ -4,10 +4,11 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 
-import { FormField } from "@/components/auth/form-field";
+import { FormField } from "@/components/ui/form-field";
 import { LoadingButton } from "@/components/ui/loading-button";
 import { useForm } from "@/hooks/use-form";
-import { isMockEmail, MOCK_TAKEN_EMAIL, simulateRequest } from "@/lib/mock/auth";
+import { isMockEmail, MOCK_TAKEN_EMAIL } from "@/lib/mock/auth";
+import { simulateRequest } from "@/lib/mock/request";
 import {
   PASSWORD_MIN_LENGTH,
   validateEmail,
