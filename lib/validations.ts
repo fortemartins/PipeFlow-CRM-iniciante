@@ -1,3 +1,5 @@
+import { parseCurrencyInput } from "@/lib/deals";
+
 /** Cada validador devolve a mensagem de erro, ou `undefined` quando o valor é válido. */
 export type Validator = (value: string) => string | undefined;
 
@@ -66,3 +68,31 @@ export const validatePhone: Validator = (value) => {
 
 /** Campo livre, sem exigências. */
 export const validateOptional: Validator = () => undefined;
+
+export const DEAL_TITLE_MAX_LENGTH = 80;
+
+export const validateDealTitle: Validator = (value) => {
+  const title = value.trim();
+  if (!title) return "Informe o título do negócio.";
+  if (title.length < 2) return "O título deve ter pelo menos 2 caracteres.";
+  if (title.length > DEAL_TITLE_MAX_LENGTH) {
+    return `O título deve ter no máximo ${DEAL_TITLE_MAX_LENGTH} caracteres.`;
+  }
+};
+
+export const DEAL_VALUE_MAX = 1_000_000_000;
+
+export const validateDealValue: Validator = (value) => {
+  if (!value.trim()) return "Informe o valor do negócio.";
+  const amount = parseCurrencyInput(value);
+  if (amount === null) return "Digite um valor válido, como 1.500,00.";
+  if (amount <= 0) return "O valor deve ser maior que zero.";
+  if (amount > DEAL_VALUE_MAX) return "O valor informado é alto demais.";
+};
+
+const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+export const validateDealDueDate: Validator = (value) => {
+  if (!value) return "Informe o prazo do negócio.";
+  if (!ISO_DATE_PATTERN.test(value)) return "Informe uma data válida.";
+};
