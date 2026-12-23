@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 
 import { AppHeader } from "@/components/layout/app-header";
 import { AppSidebar } from "@/components/layout/app-sidebar";
+import { DealsProvider } from "@/components/kanban/deals-provider";
 import { WorkspaceProvider } from "@/components/layout/workspace-provider";
 import { LeadsProvider } from "@/components/leads/leads-provider";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
@@ -20,15 +21,17 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     <WorkspaceProvider workspaces={workspaces} initialWorkspaceId={initialWorkspaceId}>
       <LeadsProvider>
-        <TooltipProvider>
-          <SidebarProvider defaultOpen={defaultOpen}>
-            <AppSidebar user={currentUser} />
-            <SidebarInset className="min-w-0">
-              <AppHeader />
-              <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">{children}</div>
-            </SidebarInset>
-          </SidebarProvider>
-        </TooltipProvider>
+        <DealsProvider>
+          <TooltipProvider>
+            <SidebarProvider defaultOpen={defaultOpen}>
+              <AppSidebar user={currentUser} />
+              <SidebarInset className="min-w-0">
+                <AppHeader />
+                <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">{children}</div>
+              </SidebarInset>
+            </SidebarProvider>
+          </TooltipProvider>
+        </DealsProvider>
       </LeadsProvider>
     </WorkspaceProvider>
   );

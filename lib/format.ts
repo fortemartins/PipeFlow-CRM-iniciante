@@ -12,6 +12,17 @@ export function todayIsoDate() {
   return `${now.getFullYear()}-${month}-${day}`;
 }
 
+/** Iniciais das duas primeiras palavras do nome ("Ana Souza" vira "AS"). */
+export function getInitials(name: string) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+}
+
 /** Minúsculas e sem acentos, para a busca encontrar "Fábio" ao digitar "fabio". */
 export function normalizeText(value: string) {
   return value

@@ -14,7 +14,7 @@ export default function LoginPage() {
       footer={
         <>
           Não tem conta?
-          <Link href="/cadastro" className="text-primary font-medium hover:underline">
+          <Link href="/cadastro" className="text-primary-ink font-medium hover:underline">
             Criar conta
           </Link>
         </>

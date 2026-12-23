@@ -145,11 +145,14 @@ Assim a experiência do produto pode ser testada cedo, e a complexidade de dados
 
 **Objetivo:** board visual do funil de vendas, interativo, ainda sem persistência.
 
-- [ ] Colunas por etapa: Novo Lead, Contato Realizado, Proposta Enviada, Negociação, Fechado Ganho, Fechado Perdido
-- [ ] Cards de negócio (título, valor estimado, lead vinculado, responsável, prazo)
-- [ ] Arrastar e soltar entre colunas com @dnd-kit (estado local)
-- [ ] Modal de criação e edição de negócio
-- [ ] Responsividade do board (rolagem horizontal no mobile)
+- [x] Instalar `@dnd-kit/core`, `@dnd-kit/sortable` e `@dnd-kit/utilities`
+- [x] Colunas por etapa: Novo Lead, Contato Realizado, Proposta Enviada, Negociação, Fechado Ganho, Fechado Perdido (com contagem e valor total em R$ por coluna)
+- [x] Cards de negócio (título, valor estimado, lead vinculado, responsável, prazo)
+- [x] Arrastar e soltar entre colunas com @dnd-kit (estado local; mouse, toque e teclado)
+- [x] Modal de criação e edição de negócio, com exclusão confirmada
+- [x] Responsividade do board (rolagem horizontal no mobile)
+- [x] Identidade visual v2 aplicada ao app, conforme [pipeflow-brand-guide-v2.md](pipeflow-brand-guide-v2.md): tokens de cor, fontes (Syne, DM Sans e IBM Plex Mono), logo e componentes
+- [x] Tema claro e escuro à escolha do usuário (seletor no cabeçalho, via next-themes; escuro continua o padrão)
 
 **Commit final:** `feat: pipeline kanban com drag-and-drop (UI)`
 
