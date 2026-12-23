@@ -7,9 +7,14 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  /* Identidade v2: DM Sans (corpo), Syne (títulos) e IBM Plex Mono (dados e rótulos). */
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-heading: var(--font-syne), var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-primary-ink: var(--primary-ink);
+  --color-surface-2: var(--surface-2);
+  --color-border-subtle: var(--border-subtle);
+  --color-faint: var(--faint);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
@@ -54,104 +59,129 @@
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  /* Brutalidade controlada: nenhum canto passa de 12px. */
+  --radius-xl: 0.75rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.75rem;
+  --radius-4xl: 0.75rem;
 }
 
+/*
+ * Tema claro da identidade v2. O chartreuse segue como acento de preenchimento (botões,
+ * barras), mas não tem contraste como texto sobre fundo claro: para texto e foco existe o
+ * `--primary-ink`, um chartreuse escurecido. As cores de status e de etapa também são
+ * escurecidas para manter contraste mínimo de 4,5:1 sobre branco.
+ */
 :root {
-  --background: oklch(0.985 0.002 250);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.55 0.19 256);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.955 0.01 256);
-  --secondary-foreground: oklch(0.3 0.04 256);
-  --muted: oklch(0.96 0.006 256);
-  --muted-foreground: oklch(0.5 0.025 256);
-  --accent: oklch(0.945 0.025 256);
-  --accent-foreground: oklch(0.35 0.12 256);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.915 0.008 256);
-  --input: oklch(0.915 0.008 256);
-  --ring: oklch(0.65 0.15 256);
-  --chart-1: oklch(0.55 0.19 256);
-  --chart-2: oklch(0.62 0.17 245);
-  --chart-3: oklch(0.68 0.15 200);
-  --chart-4: oklch(0.7 0.16 160);
-  --chart-5: oklch(0.75 0.15 120);
+  color-scheme: light;
+  --background: #f6f6f3;
+  --foreground: #0c0c0e;
+  --card: #ffffff;
+  --card-foreground: #0c0c0e;
+  --popover: #ffffff;
+  --popover-foreground: #0c0c0e;
+  --primary: #caff33;
+  --primary-foreground: #0c0c0e;
+  --primary-ink: #4f6b00;
+  --secondary: #f0f0ec;
+  --secondary-foreground: #0c0c0e;
+  --muted: #f0f0ec;
+  --muted-foreground: #5a5a60;
+  --accent: #f0f0ec;
+  --accent-foreground: #0c0c0e;
+  --destructive: #c81e30;
+  --border: #dcdcd6;
+  --input: #dcdcd6;
+  --ring: #4f6b00;
+  --surface-2: #f0f0ec;
+  --border-subtle: #e8e8e3;
+  --faint: #8a8a8f;
+  --chart-1: #3a5bd9;
+  --chart-2: #00708a;
+  --chart-3: #5c7a00;
+  --chart-4: #b8420f;
+  --chart-5: #12803f;
   --radius: 0.5rem;
-  --success: oklch(0.62 0.16 150);
-  --success-foreground: oklch(0.99 0 0);
-  --warning: oklch(0.78 0.15 75);
-  --warning-foreground: oklch(0.25 0.05 75);
-  --info: oklch(0.62 0.15 230);
-  --info-foreground: oklch(0.99 0 0);
-  --stage-1: oklch(0.65 0.04 256);
-  --stage-2: oklch(0.62 0.15 235);
-  --stage-3: oklch(0.6 0.18 285);
-  --stage-4: oklch(0.72 0.16 65);
-  --stage-5: oklch(0.62 0.16 150);
-  --stage-6: oklch(0.6 0.2 25);
-  --sidebar: oklch(0.2 0.04 258);
-  --sidebar-foreground: oklch(0.9 0.015 256);
-  --sidebar-primary: oklch(0.62 0.19 256);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.28 0.05 258);
-  --sidebar-accent-foreground: oklch(0.98 0 0);
-  --sidebar-border: oklch(0.3 0.04 258);
-  --sidebar-ring: oklch(0.62 0.19 256);
+  --success: #12803f;
+  --success-foreground: #ffffff;
+  --warning: #b8420f;
+  --warning-foreground: #ffffff;
+  --info: #3352cc;
+  --info-foreground: #ffffff;
+  --stage-1: #3a5bd9;
+  --stage-2: #00708a;
+  --stage-3: #5c7a00;
+  --stage-4: #b8420f;
+  --stage-5: #12803f;
+  --stage-6: #c81e30;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0c0c0e;
+  --sidebar-primary: #caff33;
+  --sidebar-primary-foreground: #0c0c0e;
+  --sidebar-accent: rgb(202 255 51 / 28%);
+  --sidebar-accent-foreground: #4f6b00;
+  --sidebar-border: #e8e8e3;
+  --sidebar-ring: #4f6b00;
 }
 
+/*
+ * Identidade visual v2 (Editorial Brutalist × Fintech).
+ * Um único acento (chartreuse) sobre fundo quase preto; as cores do pipeline são funcionais.
+ * Tema escuro (padrão): ativado pela classe `dark` no <html>, gerida pelo next-themes.
+ */
 .dark {
   color-scheme: dark;
-  --background: oklch(0.16 0.02 258);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.025 258);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.025 258);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.68 0.17 256);
-  --primary-foreground: oklch(0.15 0.03 258);
-  --secondary: oklch(0.28 0.03 258);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.27 0.03 258);
-  --muted-foreground: oklch(0.72 0.02 256);
-  --accent: oklch(0.3 0.05 258);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.6 0.15 256);
-  --chart-1: oklch(0.68 0.17 256);
-  --chart-2: oklch(0.7 0.15 245);
-  --chart-3: oklch(0.74 0.13 200);
-  --chart-4: oklch(0.76 0.14 160);
-  --chart-5: oklch(0.8 0.13 120);
-  --sidebar: oklch(0.13 0.025 258);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.68 0.17 256);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.24 0.04 258);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.6 0.15 256);
-  --success: oklch(0.7 0.16 150);
-  --success-foreground: oklch(0.15 0.03 150);
-  --warning: oklch(0.8 0.14 75);
-  --warning-foreground: oklch(0.2 0.04 75);
-  --info: oklch(0.7 0.14 230);
-  --info-foreground: oklch(0.15 0.03 230);
-  --stage-1: oklch(0.7 0.04 256);
-  --stage-2: oklch(0.7 0.14 235);
-  --stage-3: oklch(0.7 0.16 285);
-  --stage-4: oklch(0.78 0.15 65);
-  --stage-5: oklch(0.7 0.15 150);
-  --stage-6: oklch(0.68 0.18 25);
+  --background: #0c0c0e;
+  --foreground: #e8e8e8;
+  --card: #141416;
+  --card-foreground: #e8e8e8;
+  --popover: #141416;
+  --popover-foreground: #e8e8e8;
+  --primary: #caff33;
+  --primary-foreground: #0c0c0e;
+  /* Cor do acento quando usado como texto ou foco; no escuro é o próprio chartreuse. */
+  --primary-ink: #caff33;
+  --secondary: #1a1a1e;
+  --secondary-foreground: #e8e8e8;
+  --muted: #1a1a1e;
+  --muted-foreground: #8a8a8f;
+  --accent: #1a1a1e;
+  --accent-foreground: #e8e8e8;
+  --destructive: #ff4757;
+  --border: #2a2a2e;
+  --input: #2a2a2e;
+  --ring: #caff33;
+  /* Superfícies e texto extras da identidade (usados via bg-surface-2, border-border-subtle, text-faint). */
+  --surface-2: #1a1a1e;
+  --border-subtle: #1e1e22;
+  --faint: #555559;
+  --chart-1: #5b7fff;
+  --chart-2: #00b4d8;
+  --chart-3: #caff33;
+  --chart-4: #ff6b35;
+  --chart-5: #2ed573;
+  --sidebar: #141416;
+  --sidebar-foreground: #e8e8e8;
+  --sidebar-primary: #caff33;
+  --sidebar-primary-foreground: #0c0c0e;
+  /* Item ativo da sidebar: chartreuse a 8%, com texto chartreuse. */
+  --sidebar-accent: rgb(202 255 51 / 8%);
+  --sidebar-accent-foreground: #caff33;
+  --sidebar-border: #1e1e22;
+  --sidebar-ring: #caff33;
+  --success: #2ed573;
+  --success-foreground: #0c0c0e;
+  --warning: #ff6b35;
+  --warning-foreground: #0c0c0e;
+  --info: #5b7fff;
+  --info-foreground: #0c0c0e;
+  /* Etapas do pipeline: azul frio, teal, chartreuse, laranja, verde e vermelho. */
+  --stage-1: #5b7fff;
+  --stage-2: #00b4d8;
+  --stage-3: #caff33;
+  --stage-4: #ff6b35;
+  --stage-5: #2ed573;
+  --stage-6: #ff4757;
 }
 
 @layer base {
@@ -163,5 +193,59 @@
   }
   html {
     @apply font-sans;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+  /* Textura no lugar de brilho: ruído sutil sobre o fundo da página, atrás de todo o conteúdo. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Pipeline Kanban: entrada das colunas (reveal de baixo para cima, em stagger) e do conteúdo. */
+@keyframes kanban-column-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kanban-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.kanban-column-enter {
+  animation: kanban-column-in 600ms ease both;
+  animation-delay: calc(var(--column-index, 0) * 100ms + 80ms);
+}
+
+.kanban-fade-up {
+  animation: kanban-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kanban-column-enter,
+  .kanban-fade-up {
+    animation: none;
   }
 }

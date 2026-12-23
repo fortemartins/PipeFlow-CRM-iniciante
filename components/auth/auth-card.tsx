@@ -15,7 +15,7 @@ export function AuthCard({ title, description, children, footer }: AuthCardProps
   return (
     <Card className="[--card-spacing:--spacing(6)]">
       <CardHeader>
-        <h1 className="font-heading text-xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="font-heading text-xl font-bold tracking-[-0.03em]">{title}</h1>
         {description ? <CardDescription>{description}</CardDescription> : null}
       </CardHeader>
       <CardContent>{children}</CardContent>

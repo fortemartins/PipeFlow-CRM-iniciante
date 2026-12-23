@@ -39,22 +39,10 @@ export type Invite = {
 };
 
 export const LEAD_STATUSES = [
-  { id: "novo", label: "Novo", badgeClass: "border-info/30 bg-info/15 text-info" },
-  {
-    id: "em_contato",
-    label: "Em contato",
-    badgeClass: "border-warning/30 bg-warning/15 text-warning-foreground dark:text-warning",
-  },
-  {
-    id: "qualificado",
-    label: "Qualificado",
-    badgeClass: "border-success/30 bg-success/15 text-success",
-  },
-  {
-    id: "perdido",
-    label: "Perdido",
-    badgeClass: "border-destructive/30 bg-destructive/15 text-destructive",
-  },
+  { id: "novo", label: "Novo", dotClass: "bg-info" },
+  { id: "em_contato", label: "Em contato", dotClass: "bg-warning" },
+  { id: "qualificado", label: "Qualificado", dotClass: "bg-success" },
+  { id: "perdido", label: "Perdido", dotClass: "bg-destructive" },
 ] as const;
 
 export type LeadStatus = (typeof LEAD_STATUSES)[number]["id"];

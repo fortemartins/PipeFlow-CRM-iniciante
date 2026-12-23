@@ -41,7 +41,7 @@ export default async function ConvitePage({ params }: { params: Promise<{ token:
       footer={
         <>
           Ainda não tem conta?
-          <Link href="/cadastro" className="text-primary font-medium hover:underline">
+          <Link href="/cadastro" className="text-primary-ink font-medium hover:underline">
             Criar conta
           </Link>
         </>
